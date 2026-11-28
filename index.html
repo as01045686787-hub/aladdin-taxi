@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 알라딘 택시 index.html | v1027 · 26-11-29-00시55분 · 고급 설정에 공항·열차·크루즈 접기 추가 | 이전 v1026 · 26-11-28-21시40분 · 한국어 줄에 복사·키보드 버튼 추가 | 이전 v1025 · 26-11-08-00시 50분 · 구글 음성(워커 /tts) 연결, 스크롤 속도는 기존 그대로 | 이전 v1024 · 26-11-01-22시 45분 · 크루즈 버튼 → 도착정보 크루즈 화면 | 이전 v1018 · 26-10-25-23시 57분 · QR 추가 + 공항·열차·크루즈 3칸 | 기존 v1016-A · 26-10-16-21시 32분 · 공항열차도착정보 | 통역 언어 수정: 홍콩 광둥어·홍콩(영어) 추가·필리핀/노르웨이 음성 코드·목소리 없는 말 처리 -->
+<!-- 알라딘 택시 index.html | v1028 · 26-11-29-01시20분 · 단어장(잘못 적히는 말·고유명사) 추가 | 이전 v1027 · 26-11-29-00시55분 · 고급 설정에 공항·열차·크루즈 접기 추가 | 이전 v1026 · 26-11-28-21시40분 · 한국어 줄에 복사·키보드 버튼 추가 | 이전 v1025 · 26-11-08-00시 50분 · 구글 음성(워커 /tts) 연결, 스크롤 속도는 기존 그대로 | 이전 v1024 · 26-11-01-22시 45분 · 크루즈 버튼 → 도착정보 크루즈 화면 | 이전 v1018 · 26-10-25-23시 57분 · QR 추가 + 공항·열차·크루즈 3칸 | 기존 v1016-A · 26-10-16-21시 32분 · 공항열차도착정보 | 통역 언어 수정: 홍콩 광둥어·홍콩(영어) 추가·필리핀/노르웨이 음성 코드·목소리 없는 말 처리 -->
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -400,6 +400,16 @@
         /* 인사말 */
         .greet-layer { position: fixed; inset: 0; background: var(--bg-color); display: none; flex-direction: column; z-index: 2300; }
         .greet-top { flex: none; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; border-bottom: 1px solid var(--hairline); font-size: 21px; font-weight: 800; color: var(--accent-bright); }
+        .words-tabs { display: flex; gap: 8px; padding: 12px 16px 0; }
+        .words-tab { flex: 1; height: 44px; border-radius: 14px; border: 1px solid var(--hairline); background: var(--card-bg); color: var(--text-dim); font-size: 15px; font-weight: 800; }
+        .words-tab.on { color: var(--accent-bright); border-color: var(--accent-bright); }
+        .w-lab { font-size: 14px; font-weight: 800; color: var(--accent-bright); margin: 12px 0 6px; }
+        .w-in { width: 100%; box-sizing: border-box; height: 46px; background: var(--card-bg); border: 1px solid var(--hairline); border-radius: 12px; color: var(--text-color); font-size: 17px; padding: 0 12px; }
+        .w-add { width: 100%; height: 46px; margin-top: 10px; border: 0; border-radius: 14px; background: var(--accent-bright); color: #201802; font-size: 16px; font-weight: 800; }
+        .w-wrong { color: var(--text-dim); } .w-arrow { color: var(--text-dim); } .w-right { color: var(--accent-bright); font-weight: 800; flex: 1; }
+        .w-ro { font-size: 13px; color: var(--text-dim); font-weight: 400; }
+        .w-del { height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--hairline); background: var(--card-bg); color: var(--text-color); font-size: 14px; }
+        /* v1028 단어장 끝 */
         .greet-x { font-size: 26px; color: var(--text-dim); padding: 8px; cursor: pointer; }
         .greet-body { flex: 1; overflow-y: auto; padding: 14px 16px 40px; }
         .greet-row { background: var(--card-bg); border: 1px solid var(--hairline-soft); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; display: flex; align-items: center; gap: 12px; }
@@ -569,12 +579,30 @@
         <div class="menu-item" onclick="exportData()">📤 데이터 백업 (내보내기)</div>
         <div class="menu-item" onclick="importData()">📥 데이터 복원 (가져오기)</div>
         <div class="menu-item" onclick="toggleMenu(); openGreetEditor()">👋 인사말 넣기</div>
+        <div class="menu-item" onclick="toggleMenu(); openWords()">📖 단어장</div>
         <div class="menu-item" id="arr-toggle" onclick="toggleArrRow()">✈️ 공항·열차·크루즈 접기</div>
         <div style="margin-top:24px; padding:0 12px 4px; font-size:15px; font-weight:800; color:var(--accent-bright);">문의</div>
         <a class="menu-item" href="mailto:as01045686787@gmail.com" style="text-decoration:none;">✉️ as01045686787@gmail.com</a>
         <a class="menu-item" href="mailto:aladin9900@naver.com" style="text-decoration:none;">✉️ aladin9900@naver.com</a>
-        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1027<br>26-11-29-00시55분</div>
+        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1028<br>26-11-29-01시20분</div>
         <button onclick="toggleMenu()" style="margin-top:20px; width:100%; padding:18px; background:var(--surface-2); color:var(--text-color); border:1px solid var(--hairline-soft); border-radius:var(--radius-xl); font-size: 16px; font-weight: 700; cursor:pointer;">설정 닫기</button>
+    </div>
+    <div id="words-editor" class="greet-layer">
+        <div class="greet-top"><span>📖 단어장</span><span class="greet-x" onclick="closeWords()">✕</span></div>
+        <div class="words-tabs"><button class="words-tab on" onclick="wordsTabTo(0)">잘못 적히는 단어</button><button class="words-tab" onclick="wordsTabTo(1)">고유명사</button></div>
+        <div class="greet-body">
+            <div id="words-pane-fix">
+                <div class="w-lab">잘못 적히는 말</div><input id="fx-wrong" class="w-in" placeholder="북한이">
+                <div class="w-lab">맞는 말</div><input id="fx-right" class="w-in" placeholder="부캉이">
+                <button class="w-add" onclick="addFix()">추가</button>
+                <div id="fix-list"></div>
+            </div>
+            <div id="words-pane-name" style="display:none">
+                <div class="w-lab">고유명사 (번역하지 않음)</div><input id="nm-word" class="w-in" placeholder="부캉이">
+                <button class="w-add" onclick="addName()">추가</button>
+                <div id="name-list"></div>
+            </div>
+        </div>
     </div>
     <div class="container" id="country-view">
         <div id="country-top" style="position:sticky; top:70px; z-index:50; background:var(--bg-color); margin:-16px -16px 0; padding:16px 16px 4px;">
@@ -1013,6 +1041,54 @@
         function paintArrRow() { const on = arrShown(); const r = document.getElementById('arr-row'); if (r) r.style.display = on ? 'grid' : 'none'; const b = document.getElementById('arr-toggle'); if (b) b.textContent = on ? '✈️ 공항·열차·크루즈 접기' : '✈️ 공항·열차·크루즈 펼치기'; }
         function toggleArrRow() { try { localStorage.setItem('taxi_arr_show', arrShown() ? '0' : '1'); } catch (e) {} paintArrRow(); }
         document.addEventListener('DOMContentLoaded', paintArrRow);
+        // ===== v1028: 단어장 (잘못 적히는 단어 → 맞는 말, 고유명사 → 번역하지 않음) =====
+        function romanizeKo(t) { // 한글 → 로마자 (간단판). 예: 부캉이 → Bukangi
+            const I = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+            const V = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+            const F = ['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+            const L = { 1:'g', 4:'n', 7:'d', 8:'r', 16:'m', 17:'b', 19:'s', 22:'j', 23:'ch', 24:'k', 25:'t', 26:'p' };
+            const cs = [...t]; let out = '', any = false;
+            cs.forEach((c, k) => {
+                const n = c.charCodeAt(0) - 0xAC00;
+                if (n < 0 || n > 11171) { out += c; return; }
+                any = true;
+                const ini = Math.floor(n / 588), med = Math.floor((n % 588) / 28), fin = n % 28;
+                const nx = cs[k + 1] ? cs[k + 1].charCodeAt(0) - 0xAC00 : -1, nxIniO = nx >= 0 && nx <= 11171 && Math.floor(nx / 588) === 11;
+                out += I[ini] + V[med] + (fin && nxIniO && L[fin] ? L[fin] : F[fin]);
+            });
+            return any ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+        }
+        const loadArr = k => { try { const v = JSON.parse(localStorage.getItem(k)); if (Array.isArray(v)) return v; } catch (e) {} return []; };
+        let fixesDB = loadArr('taxi_v10_fixes'), namesDB = loadArr('taxi_v10_names'), wordsTab = 0;
+        function saveWords() { try { localStorage.setItem('taxi_v10_fixes', JSON.stringify(fixesDB)); localStorage.setItem('taxi_v10_names', JSON.stringify(namesDB)); } catch (e) {} }
+        function protectWords(t, toNative) { // 번역 전에 고유명사를 표시로 바꿔 두고, 번역 뒤 이름으로 되돌림
+            const map = [];
+            namesDB.slice().sort((a, b) => b.length - a.length).forEach(w => {
+                const key = toNative ? romanizeKo(w) : w; if (!key) return;
+                const re = new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+                t = t.replace(re, () => { map.push(toNative ? w : romanizeKo(w)); return 'ZQX' + (map.length - 1) + 'Q'; });
+            });
+            return { t, map };
+        }
+        function restoreWords(t, map) { return map.length ? t.replace(/Z\s*Q\s*X\s*(\d+)\s*Q/gi, (m, i) => map[+i] !== undefined ? map[+i] : m) : t; }
+        function applyFixes(t) { // 잘못 적히는 말을 맞는 말로 바꿈 (긴 말 먼저)
+            fixesDB.slice().sort((a, b) => b.w.length - a.w.length).forEach(f => { if (f.w && f.r) t = t.split(f.w).join(f.r); });
+            return t;
+        }
+        function openWords() { document.getElementById('words-editor').style.display = 'flex'; renderWords(); }
+        function closeWords() { document.getElementById('words-editor').style.display = 'none'; document.querySelectorAll('#words-editor input').forEach(i => i.blur()); }
+        function wordsTabTo(n) { wordsTab = n; renderWords(); }
+        function renderWords() {
+            document.querySelectorAll('.words-tab').forEach((b, i) => b.classList.toggle('on', i === wordsTab));
+            document.getElementById('words-pane-fix').style.display = wordsTab === 0 ? 'block' : 'none';
+            document.getElementById('words-pane-name').style.display = wordsTab === 1 ? 'block' : 'none';
+            document.getElementById('fix-list').innerHTML = fixesDB.map((f, i) => `<div class="greet-edit-row"><span class="w-wrong">${escHtml(f.w)}</span><span class="w-arrow">→</span><span class="w-right">${escHtml(f.r)}</span><button onclick="deleteFix(${i})" class="w-del">삭제</button></div>`).join('');
+            document.getElementById('name-list').innerHTML = namesDB.map((w, i) => { const ro = romanizeKo(w); return `<div class="greet-edit-row"><span class="w-right">${escHtml(w)}${ro !== w ? ` <span class="w-ro">${escHtml(ro)}</span>` : ''}</span><button onclick="deleteName(${i})" class="w-del">삭제</button></div>`; }).join('');
+        }
+        function addFix() { const a = document.getElementById('fx-wrong'), b = document.getElementById('fx-right'), w = a.value.trim(), r = b.value.trim(); if (!w || !r || w === r) return; fixesDB = fixesDB.filter(f => f.w !== w); fixesDB.push({ w, r }); saveWords(); a.value = ''; b.value = ''; renderWords(); }
+        function deleteFix(i) { if (!confirm(`"${fixesDB[i].w} → ${fixesDB[i].r}"\n삭제할까요?`)) return; fixesDB.splice(i, 1); saveWords(); renderWords(); }
+        function addName() { const a = document.getElementById('nm-word'), v = a.value.trim(); if (!v) return; if (!namesDB.includes(v)) namesDB.push(v); saveWords(); a.value = ''; renderWords(); }
+        function deleteName(i) { if (!confirm(`"${namesDB[i]}"\n삭제할까요?`)) return; namesDB.splice(i, 1); saveWords(); renderWords(); }
         function goHome() { document.getElementById('rate-btn').style.display = 'flex'; document.getElementById('menu-btn').style.display = ''; document.getElementById('head-greet-btn').style.display = 'flex'; closeCategoryPopup(); closeTranslator(); document.getElementById('phrase-view').classList.add('hidden'); document.getElementById('country-view').classList.remove('hidden'); document.getElementById('header-title').innerText = "ALADIN TAXI"; document.getElementById('tour-btn').style.display = 'none'; if (document.getElementById('search-input-container').style.display === 'flex') toggleSearch(); document.getElementById('search-trigger').style.display = 'none'; isTourMode = false; closeDisplay(); closeTour(); document.getElementById('country-search').value = ''; filterCountries(''); }
         function goBack() { if (!closeTopLayer()) goHome(); }
         function showPhraseView(id, name) { ensureSentinel(3); document.getElementById('rate-btn').style.display = 'flex'; document.getElementById('menu-btn').style.display = 'none'; document.getElementById('head-greet-btn').style.display = 'flex'; curL = id; updateFabLabel(); try { localStorage.setItem('taxi_v10_lastlang', id); } catch (e) {} renderLastCountry(); document.getElementById('country-view').classList.add('hidden'); document.getElementById('phrase-view').classList.remove('hidden'); document.getElementById('header-title').innerText = name; document.getElementById('tour-btn').style.display = 'flex'; document.getElementById('search-trigger').style.display = 'flex'; renderTabs(); renderPhrases(); }
@@ -1489,8 +1565,10 @@
             ensureSentinel(3); document.getElementById('text-country').innerText = countryLabel(toKo ? 'ko' : L); koDiv.innerText = title || text; foreignDiv.innerText = "번역 중..."; overlay.style.display = 'flex';
             document.getElementById('scroll-container').scrollTop = 0;
             try {
-                const data = await gtFetch(toKo ? (langMap[L]||'en') : 'ko', toKo ? 'ko' : (langMap[L]||'en'), text);
-                lastTranslated = data[0].map(p => p[0]).join('');
+                if (!toKo) text = applyFixes(text);
+                const pw = protectWords(text, toKo);
+                const data = await gtFetch(toKo ? (langMap[L]||'en') : 'ko', toKo ? 'ko' : (langMap[L]||'en'), pw.t);
+                lastTranslated = restoreWords(data[0].map(p => p[0]).join(''), pw.map);
                 if (!toKo && langMap[L] === 'en') lastTranslated = localizeEnglishVocab(lastTranslated, L);
                 if (!toKo) lastTranslated = politeForeign(lastTranslated, langMap[L]); // 영어(미국)·중국어 번역을 부드러운 부탁 말투로
                 foreignDiv.innerText = lastTranslated;
