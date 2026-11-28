@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 알라딘 택시 index.html | v1024 · 26-11-01-22시 45분 · 크루즈 버튼 → 도착정보 크루즈 화면 | 이전 v1018 · 26-10-25-23시 57분 · QR 추가 + 공항·열차·크루즈 3칸 | 기존 v1016-A · 26-10-16-21시 32분 · 공항열차도착정보 | 통역 언어 수정: 홍콩 광둥어·홍콩(영어) 추가·필리핀/노르웨이 음성 코드·목소리 없는 말 처리 -->
+<!-- 알라딘 택시 index.html | v1026 · 26-11-28-21시40분 · 한국어 줄에 복사·키보드 버튼 추가 | 이전 v1025 · 26-11-08-00시 50분 · 구글 음성(워커 /tts) 연결, 스크롤 속도는 기존 그대로 | 이전 v1024 · 26-11-01-22시 45분 · 크루즈 버튼 → 도착정보 크루즈 화면 | 이전 v1018 · 26-10-25-23시 57분 · QR 추가 + 공항·열차·크루즈 3칸 | 기존 v1016-A · 26-10-16-21시 32분 · 공항열차도착정보 | 통역 언어 수정: 홍콩 광둥어·홍콩(영어) 추가·필리핀/노르웨이 음성 코드·목소리 없는 말 처리 -->
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -354,6 +354,9 @@
         .tr-lang-row.reversed { flex-direction: row-reverse; }
         .tr-from { font-size: 17px; font-weight: 800; color: var(--accent-bright); white-space: nowrap; background: var(--card-bg); border: 1px solid var(--hairline); border-radius: var(--border-radius-lg); padding: 10px 16px; cursor: pointer; }
         .tr-from:active { background: var(--surface-2); }
+        #tr-paste-top, #tr-kbd-top { flex: 1 1 0; min-width: 0; height: 44px; padding: 0 2px; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: var(--accent-bright); white-space: nowrap; } /* v1026: 복사·키보드·관광을 같은 크기로 나란히 */
+        .tr-lang-row > .tr-from:first-child { flex: 1.6 1 0; min-width: 0; justify-content: center; }
+        .tr-lang-row > button[onclick^="closeTranslator(); openTour()"] { flex: 1 1 0; min-width: 0; height: 44px; padding: 0 2px; font-size: 15px; display: flex; align-items: center; justify-content: center; }
         .tr-swap { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hairline); background: var(--surface-2); color: var(--accent-bright); font-size: 20px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; font-family: inherit; }
         .tr-swap:active { transform: scale(0.92); }
         #tr-lang { flex: 1; min-width: 0; background: var(--card-bg); color: var(--text-color); border: 1px solid var(--hairline-soft); border-radius: var(--border-radius-lg); padding: 10px 12px; font-size: 34px; font-weight: 700; white-space: nowrap; outline: none; font-family: inherit; }
@@ -569,7 +572,7 @@
         <div style="margin-top:24px; padding:0 12px 4px; font-size:15px; font-weight:800; color:var(--accent-bright);">문의</div>
         <a class="menu-item" href="mailto:as01045686787@gmail.com" style="text-decoration:none;">✉️ as01045686787@gmail.com</a>
         <a class="menu-item" href="mailto:aladin9900@naver.com" style="text-decoration:none;">✉️ aladin9900@naver.com</a>
-        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1024<br>26-11-01-22시 45분</div>
+        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1026<br>26-11-28-21시40분</div>
         <button onclick="toggleMenu()" style="margin-top:20px; width:100%; padding:18px; background:var(--surface-2); color:var(--text-color); border:1px solid var(--hairline-soft); border-radius:var(--radius-xl); font-size: 16px; font-weight: 700; cursor:pointer;">설정 닫기</button>
     </div>
     <div class="container" id="country-view">
@@ -645,7 +648,7 @@
     <div id="translator-view">
         <div class="tr-body">
             <div class="tr-panel">
-                <div class="tr-lang-row" onclick="if (!event.target.closest('button') &amp;&amp; this.closest('.tr-panel').classList.contains('listener')) toggleVoiceInput(false)"><span class="tr-from">🇰🇷 Korean</span><button class="tr-from" onclick="closeTranslator(); openTour()" style="margin-left:auto; font-family:inherit;">🗺️ 관광</button></div>
+                <div class="tr-lang-row" onclick="if (!event.target.closest('button') &amp;&amp; this.closest('.tr-panel').classList.contains('listener')) toggleVoiceInput(false)"><span class="tr-from">🇰🇷 Korean</span><button id="tr-paste-top" class="tr-from" style="margin-left:auto;" onclick="trPasteBtn()" aria-label="붙여넣기">📋 복사</button><button id="tr-kbd-top" class="tr-from" onclick="typeKo()" aria-label="직접 입력">⌨️ 키보드</button><button class="tr-from" onclick="closeTranslator(); openTour()" style="font-family:inherit;">🗺️ 관광</button></div>
                 <div class="tr-box"><div class="tr-role"><div class="tr-icon"></div><div class="tr-say">말씀하세요</div></div>
                 <textarea id="tr-input" readonly placeholder="🎤 눌러서 말씀하세요" onpointerdown="trBoxDown(this)" onclick="trBoxTap(this)" onblur="this.readOnly=true"></textarea></div>
                 <div class="tr-actions">
@@ -930,6 +933,9 @@
         const greetCache = {};
         function escHtml(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
         function speakGreet(t) {
+            try { window.speechSynthesis.cancel(); stopCloud(); const cg = CLOUD_MAP[getLangCode(curL)]; if (cg) { cloudSpeakOrFallback(t, cg, () => speakGreetDevice(t)); return; } speakGreetDevice(t); } catch (e) {}
+        }
+        function speakGreetDevice(t) {
             try { window.speechSynthesis.cancel(); const code = getLangCode(curL); const u = new SpeechSynthesisUtterance(t); u.lang = code; u.rate = 0.8; const v = pickBestVoice(code); if (v) { u.voice = v; u.lang = v.lang; } else if (cachedVoices.length) { showToast(noVoiceMsg()); return; } /* 목소리가 없으면 엉뚱한 억양으로 읽지 않음 */ window.speechSynthesis.speak(u); } catch (e) {}
         }
         function openGreet() {
@@ -941,7 +947,7 @@
             renderGreet();
         }
         function greetLangChanged() { const id = document.getElementById('greet-lang').value; syncCountryFromTr(id); document.getElementById('tr-lang').value = id; openGreet(); } // 인사말 화면에서 나라를 바꾸면 앱 전체 나라도 같이 바뀜
-        function closeGreet() { document.getElementById('greet-view').style.display = 'none'; try { window.speechSynthesis.cancel(); } catch (e) {} }
+        function closeGreet() { document.getElementById('greet-view').style.display = 'none'; try { window.speechSynthesis.cancel(); } catch (e) {} stopCloud(); }
         // 인사말 화면: 한 번 누르면 고르기(옆줄 표시), 한 번 더 누르면 읽기. 아래 줄 버튼으로 추가·이동·수정·삭제
         let selectedGreetIdx = -1;
         function selectGreet(i) { if (selectedGreetIdx === i) speakGreetAt(i); else { selectedGreetIdx = i; renderGreet(); } }
@@ -1184,6 +1190,39 @@
             if (!t.readOnly) { t.blur(); trResumeMic(); return; }
             toggleVoiceInput(false);
         }
+        // ---- v1026: 복사·길게 누르면 붙여넣기 (알라딘 통역 v7에서 이식) ----
+        let trLongPressed = false;
+        function trSetupLongPaste(id, rev) {
+            const t = document.getElementById(id); if (!t) return;
+            let timer = null, armed = false, sx = 0, sy = 0;
+            const reset = () => { clearTimeout(timer); timer = null; armed = false; };
+            t.addEventListener('touchstart', e => { trLongPressed = false; reset(); const p = e.touches[0]; sx = p.clientX; sy = p.clientY;
+                timer = setTimeout(() => { timer = null; armed = true; try { navigator.vibrate && navigator.vibrate(40); } catch (err) {} }, 550); }, { passive: true });
+            t.addEventListener('touchmove', e => { const p = e.touches[0]; if (Math.hypot(p.clientX - sx, p.clientY - sy) > 12) reset(); }, { passive: true });
+            t.addEventListener('touchend', e => { const go = armed; reset(); if (!go) return; e.preventDefault(); trLongPressed = true; trLongPaste(t, rev); }, { passive: false });
+            t.addEventListener('touchcancel', reset);
+            t.addEventListener('contextmenu', e => { if (t.readOnly) e.preventDefault(); });
+            let mt = 0; t.addEventListener('mousedown', () => { mt = Date.now(); });
+            t.addEventListener('mouseup', () => { if (mt && Date.now() - mt > 550 && !('ontouchstart' in window)) { trLongPressed = true; trLongPaste(t, rev); } mt = 0; });
+            t.addEventListener('click', e => { if (trLongPressed) { trLongPressed = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+        }
+        async function trLongPaste(t, rev) {
+            trLongPressed = true; trEnterEdit = false;
+            stopVoiceInput(); trReverse = !!rev; trKeepText = true;
+            if (!t.value.trim()) {
+                let txt = ''; try { txt = ((await navigator.clipboard.readText()) || '').trim(); } catch (e) {}
+                if (txt) { t.value = txt; t.readOnly = true; t.blur(); return; }
+            }
+            t.readOnly = false; t.focus(); try { t.setSelectionRange(t.value.length, t.value.length); } catch (e) {}
+        }
+        async function trPasteBtn() { // 📋 복사: 복사해 둔 글을 내 말 칸에 넣음. 안 되면 자판을 열어 길게 눌러 붙여넣게 함
+            stopVoiceInput(); trReverse = false; trKeepText = true; trEnterEdit = false;
+            const t = document.getElementById('tr-input');
+            let txt = ''; try { txt = ((await navigator.clipboard.readText()) || '').trim(); } catch (e) {}
+            if (txt) { const cur = t.value.trim(); t.readOnly = false; t.value = cur ? cur + ' ' + txt : txt; t.readOnly = true; t.blur(); showToast('붙여넣었습니다'); return; }
+            typeKo(); showToast('길게 눌러 붙여넣으세요');
+        }
+        document.addEventListener('DOMContentLoaded', () => { trSetupLongPaste('tr-input', false); trSetupLongPaste('tr-input2', true); });
         function typeKo() { stopVoiceInput(); trKeepText = true; const t = document.getElementById('tr-input'); t.readOnly = false; t.focus(); }
         function trInputEl() { return document.getElementById(trReverse ? 'tr-input2' : 'tr-input'); }
         const TR_TAP_SPEAK = { en: 'Tap here and speak', ja: 'ここをタップして話してください', 'zh-CN': '点击这里说话', 'zh-TW': '點擊這裡說話', 'zh-HK': '點擊這裡說話', vi: 'Chạm vào đây và nói', th: 'แตะที่นี่แล้วพูด', tl: 'I-tap dito at magsalita', ms: 'Ketik di sini dan bercakap', id: 'Ketuk di sini dan bicara', my: 'ဒီမှာနှိပ်ပြီး ပြောပါ', de: 'Hier tippen und sprechen', fr: 'Touchez ici et parlez', es: 'Toque aquí y hable', it: 'Tocca qui e parla', nl: 'Tik hier en spreek', pt: 'Toque aqui e fale', pl: 'Dotknij tutaj i mów', cs: 'Klepněte sem a mluvte', sv: 'Tryck här och tala', tr: 'Buraya dokunun ve konuşun', ru: 'Нажмите здесь и говорите', mn: 'Энд дарж ярина уу', uz: 'Shu yerga bosing va gapiring', kk: 'Осы жерді басып, сөйлеңіз', ar: 'اضغط هنا وتحدث', hi: 'यहाँ टैप करें और बोलें', no: 'Trykk her og snakk', ne: 'यहाँ थिच्नुहोस् र बोल्नुहोस्', da: 'Tryk her og tal', fi: 'Napauta tästä ja puhu', el: 'Πατήστε εδώ και μιλήστε', he: 'הקישו כאן ודברו', km: 'ចុចទីនេះ ហើយនិយាយ', bn: 'এখানে ট্যাপ করে বলুন', ur: 'یہاں ٹیپ کریں اور بولیں', si: 'මෙතන ස්පර්ශ කර කතා කරන්න', uk: 'Натисніть тут і говоріть', hu: 'Koppintson ide, és beszéljen', ro: 'Atingeți aici și vorbiți' };
@@ -1453,6 +1492,18 @@
             } catch(e) { logNav(`번역오류 ${e && e.name}:${e && String(e.message).slice(0,60)}`); foreignDiv.innerText = "통신 오류가 발생했습니다."; }
         }
         // ---- 통역 음성 속도 / 스크롤 동기화 ----
+        // v1025: 구글 음성(워커 /tts) 연결 — 앱 언어코드 → 구글 음성 코드
+        const TTS_BASE = 'https://hidden-shadow-7539.as01045686787.workers.dev';
+        const CLOUD_MAP = { 'zh-CN':'cmn-CN', 'zh-TW':'cmn-TW', 'zh-HK':'yue-HK', 'en-US':'en-US', 'ja-JP':'ja-JP', 'vi-VN':'vi-VN', 'th-TH':'th-TH', 'fil-PH':'fil-PH', 'ms-MY':'ms-MY', 'id-ID':'id-ID', 'de-DE':'de-DE', 'fr-FR':'fr-FR', 'es-ES':'es-ES', 'it-IT':'it-IT', 'nl-NL':'nl-NL', 'pt-BR':'pt-BR', 'pl-PL':'pl-PL', 'cs-CZ':'cs-CZ', 'sv-SE':'sv-SE', 'tr-TR':'tr-TR', 'ru-RU':'ru-RU', 'ar-AE':'ar-XA', 'ar-SA':'ar-XA', 'ar-EG':'ar-XA', 'hi-IN':'hi-IN', 'da-DK':'da-DK', 'fi-FI':'fi-FI', 'el-GR':'el-GR', 'he-IL':'he-IL', 'hu-HU':'hu-HU', 'uk-UA':'uk-UA', 'nb-NO':'nb-NO', 'bn-IN':'bn-IN' };
+        let cloudAudio = null;
+        function stopCloud() { if (cloudAudio) { try { cloudAudio.pause(); } catch (e) {} cloudAudio = null; } }
+        function cloudSpeakOrFallback(t, cc, onFail) {
+            const a = new Audio(TTS_BASE + '/tts?lang=' + encodeURIComponent(cc) + '&text=' + encodeURIComponent(t));
+            cloudAudio = a;
+            a.onerror = () => { if (cloudAudio === a) cloudAudio = null; onFail(); };
+            const p = a.play(); if (p && p.catch) p.catch(() => { if (cloudAudio === a) cloudAudio = null; onFail(); });
+            return a;
+        }
         const SPEECH_RATE = 0.81; // 기존 0.85의 95%
         const BASE_MS_PER_CHAR = { en: 60, ko: 90, zh: 190, ja: 130, other: 75 }; // 속도 1.0 기준 글자당 소요 시간(초기 추정값)
         let speechCal = {};
@@ -1479,7 +1530,7 @@
             const token = ++speakToken;
             const fullText = fullOverride || t, fullLen = fullText.length;
             resumeCtx = { fullText, lang: l, offset };
-            window.speechSynthesis.cancel(); if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            window.speechSynthesis.cancel(); stopCloud(); if (animationFrameId) cancelAnimationFrame(animationFrameId);
             const u = new SpeechSynthesisUtterance(t); u.lang = l; u.pitch = 1.0; u.rate = SPEECH_RATE;
             const container = document.getElementById('scroll-container');
             const maxScroll = () => Math.max(0, container.scrollHeight - container.clientHeight);
@@ -1489,7 +1540,7 @@
             const calKey = calKeyOf(l);
             const estDuration = Math.max(model * (speechCal[calKey] || 1), 500);
 
-            let active = false, ended = false, fallbackStart = false, startPerf = 0, timeBase = null, displayProgress = 0;
+            let active = false, ended = false, fallbackStart = false, startPerf = 0, timeBase = null, displayProgress = 0, cloudPlay = false;
             let advanceCount = 0, targetProgress = 0, lastBoundaryTime = 0, avgGap = 0.05;
 
             // 음성엔진이 실제 읽는 위치(charIndex)를 알려주면 우선 사용 (진행이 3회 이상 확인될 때만 신뢰)
@@ -1527,7 +1578,7 @@
 
             const bestVoice = pickBestVoice(l);
             if (bestVoice) { u.voice = bestVoice; u.lang = bestVoice.lang; }
-            else if (cachedVoices.length) { showToast(noVoiceMsg()); resumeCtx = null; return; } // 목소리가 없으면 엉뚱한 억양(직전에 쓴 말)으로 읽지 않고 글자만 보여 줌
+            else if (cachedVoices.length && !CLOUD_MAP[l]) { showToast(noVoiceMsg()); resumeCtx = null; return; } // 목소리가 없으면 엉뚱한 억양(직전에 쓴 말)으로 읽지 않고 글자만 보여 줌 (구글 음성 나라는 아래에서 처리)
             u.onstart = () => startLoop(false);
             u.onend = () => {
                 if (token !== speakToken) return;
@@ -1536,7 +1587,7 @@
                 active = false; if (animationFrameId) cancelAnimationFrame(animationFrameId);
                 container.scrollTop = maxScroll();
                 resumeCtx = null; // 끝까지 들었으니 이어하기 정보는 폐기
-                if (wasActive && !fallbackStart && dur > 600 && t.length >= 6 && model > 0) {
+                if (wasActive && !fallbackStart && !cloudPlay && dur > 600 && t.length >= 6 && model > 0) {
                     const ratio = Math.min(Math.max(dur / model, 0.4), 3);
                     const old = speechCal[calKey];
                     speechCal[calKey] = old ? old * 0.5 + ratio * 0.5 : ratio;
@@ -1544,9 +1595,23 @@
                 }
             };
             u.onerror = () => { if (token !== speakToken) return; ended = true; active = false; if (animationFrameId) cancelAnimationFrame(animationFrameId); };
-            window.speechSynthesis.speak(u);
-            // 일부 기기는 onstart가 오지 않으므로 대비
-            setTimeout(() => { if (token === speakToken && !active && !ended) startLoop(true); }, 1500);
+            // v1025: 구글 음성(워커 /tts)이 있는 말은 구글 음성으로 읽음. 스크롤은 위와 같은 방식 그대로.
+            if (CLOUD_MAP[l]) {
+                stopCloud();
+                cloudPlay = true;
+                const ca = new Audio(TTS_BASE + '/tts?lang=' + encodeURIComponent(CLOUD_MAP[l]) + '&text=' + encodeURIComponent(t));
+                cloudAudio = ca;
+                const devFallback = () => { cloudAudio = null; cloudPlay = false; if (token !== speakToken) return; if (bestVoice) window.speechSynthesis.speak(u); else { showToast(noVoiceMsg()); resumeCtx = null; } };
+                ca.onplay = () => { if (token === speakToken && u.onstart) u.onstart(); };
+                ca.onended = () => { cloudAudio = null; if (token === speakToken && u.onend) u.onend(); };
+                ca.playbackRate = SPEECH_RATE; // 구글 음성을 기존 읽는 속도(0.81)에 맞춤 → 스크롤 시간과 어긋나지 않게
+                ca.onerror = devFallback;
+                const pr = ca.play(); if (pr && pr.catch) pr.catch(devFallback);
+            } else {
+                window.speechSynthesis.speak(u);
+            }
+            // 일부 기기는 onstart가 오지 않으므로 대비 (구글 음성은 재생 시작 때 바로 시작하므로 건너뜀)
+            if (!cloudPlay) setTimeout(() => { if (token === speakToken && !active && !ended) startLoop(true); }, 1500);
         }
         function repeatVoice() { if (lastTranslated) speak(lastTranslated, lastSpeakLang || getLangCode(curL)); }
         function getLangCode(l) {
@@ -1559,7 +1624,7 @@
             };
             return codes[l] || 'en-US';
         }
-        function closeDisplay() { speakToken++; resumeCtx = null; if (animationFrameId) cancelAnimationFrame(animationFrameId); document.getElementById('display-overlay').style.display = 'none'; window.speechSynthesis.cancel(); if(isTourMode) { openTour(); isTourMode = false; } }
+        function closeDisplay() { speakToken++; resumeCtx = null; if (animationFrameId) cancelAnimationFrame(animationFrameId); document.getElementById('display-overlay').style.display = 'none'; window.speechSynthesis.cancel(); stopCloud(); if(isTourMode) { openTour(); isTourMode = false; } }
         function saveTour() { localStorage.setItem('taxi_v10_tour', JSON.stringify(tourDB)); }
         function saveData() { localStorage.setItem('taxi_v10_db', JSON.stringify(phraseDB)); }
         function saveCats() { localStorage.setItem('taxi_v10_cats', JSON.stringify(categories)); }
