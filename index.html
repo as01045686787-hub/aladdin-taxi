@@ -357,6 +357,9 @@
         .tr-from:active { background: var(--surface-2); }
         #tr-paste-top, #tr-kbd-top { flex: 1 1 0; min-width: 0; height: 44px; padding: 0 2px; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: var(--accent-bright); white-space: nowrap; } /* v1026: 복사·키보드·관광을 같은 크기로 나란히 */
         .tr-lang-row > .tr-from:first-child { flex: 1.6 1 0; min-width: 0; justify-content: center; }
+        .tr-lang-row > .tr-from:first-child { background: var(--accent-bright); color: #201802; border-color: transparent; } /* 한국어 칸: 지우기와 같은 노랑, 검은 글자 */
+        #fix-bubble { border-radius: 999px !important; } /* 말풍선: 둥근 모양 */
+        #fix-bubble::after { content: ''; position: absolute; left: 14px; top: 100%; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 9px solid var(--accent-bright); } /* 말풍선 꼬리 */
         .tr-lang-row > button[onclick^="closeTranslator(); openTour()"] { flex: 1 1 0; min-width: 0; height: 44px; padding: 0 2px; font-size: 15px; display: flex; align-items: center; justify-content: center; }
         .tr-swap { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hairline); background: var(--surface-2); color: var(--accent-bright); font-size: 20px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; font-family: inherit; }
         .tr-swap:active { transform: scale(0.92); }
@@ -612,7 +615,7 @@
         <div style="margin-top:24px; padding:0 12px 4px; font-size:15px; font-weight:800; color:var(--accent-bright);">문의</div>
         <a class="menu-item" href="mailto:as01045686787@gmail.com" style="text-decoration:none;">✉️ as01045686787@gmail.com</a>
         <a class="menu-item" href="mailto:aladin9900@naver.com" style="text-decoration:none;">✉️ aladin9900@naver.com</a>
-        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1036<br>26-11-29-18시39분</div>
+        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1037<br>26-11-29-18시58분</div>
         <button onclick="toggleMenu()" style="margin-top:20px; width:100%; padding:18px; background:var(--surface-2); color:var(--text-color); border:1px solid var(--hairline-soft); border-radius:var(--radius-xl); font-size: 16px; font-weight: 700; cursor:pointer;">설정 닫기</button>
     </div>
     <div id="words-editor" class="greet-layer">
