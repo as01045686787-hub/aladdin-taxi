@@ -615,7 +615,7 @@
         <div style="margin-top:24px; padding:0 12px 4px; font-size:15px; font-weight:800; color:var(--accent-bright);">문의</div>
         <a class="menu-item" href="mailto:as01045686787@gmail.com" style="text-decoration:none;">✉️ as01045686787@gmail.com</a>
         <a class="menu-item" href="mailto:aladin9900@naver.com" style="text-decoration:none;">✉️ aladin9900@naver.com</a>
-        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1040<br>26-11-30-20시16분</div>
+        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1041<br>26-11-30-20시27분</div>
         <button onclick="toggleMenu()" style="margin-top:20px; width:100%; padding:18px; background:var(--surface-2); color:var(--text-color); border:1px solid var(--hairline-soft); border-radius:var(--radius-xl); font-size: 16px; font-weight: 700; cursor:pointer;">설정 닫기</button>
     </div>
     <div id="words-editor" class="greet-layer">
@@ -1067,6 +1067,18 @@
         function openLastCountry() { const c = findCountry(curL); if (c) showPhraseView(c.id, c.name); }
         function init() { ensureSentinel('init'); setTimeout(() => logNav('버전 1016-A ' + (IN_APP_VIEW ? '앱안화면' : '일반브라우저')), 0); buildTrLangOptions(); initFab(); renderCountryLists(majorLangs, otherLangs); try { curL = localStorage.getItem('taxi_v10_lastlang') || ''; } catch (e) {} updateFabLabel(); renderLastCountry(); }
         function renderCountryLists(majors, others) {
+            // 모국어가 한국어가 아니면: 나라 전체를 영어 이름 A→Z 한 목록으로 (구분 제목 없음)
+            if (getNative() !== 'ko') {
+                const all = [...majors, ...others].sort((x, y) => (enNames[x.id] || x.name).toLowerCase().localeCompare((enNames[y.id] || y.name).toLowerCase()));
+                const md = document.getElementById('major-list');
+                md.innerHTML = all.map(c => `<div class="item-btn major-btn" onclick="showPhraseView('${c.id}', '${c.name}')"><span class="flag">${c.flag}</span><span class="name">${c.name.replace('(', '<wbr>(')}</span></div>`).join('');
+                const mt = md.parentElement.querySelector('.section-title'); if (mt) mt.style.display = 'none';
+                document.getElementById('major-section').style.display = all.length ? 'block' : 'none';
+                document.getElementById('other-list').innerHTML = '';
+                document.getElementById('other-section').style.display = 'none';
+                return;
+            }
+            { const mt = document.getElementById('major-section').querySelector('.section-title'); if (mt) mt.style.display = ''; }
             const majorDiv = document.getElementById('major-list'); majorDiv.innerHTML = majors.map(c => `<div class="item-btn major-btn" onclick="showPhraseView('${c.id}', '${c.name}')"><span class="flag">${c.flag}</span><span class="name">${c.name.replace('(', '<wbr>(')}</span></div>`).join('');
             const otherDiv = document.getElementById('other-list'); otherDiv.innerHTML = others.map(c => `<div class="item-btn" onclick="showPhraseView('${c.id}', '${c.name}')"><span class="flag">${c.flag}</span><span class="name">${c.name.replace('(', '<wbr>(')}</span></div>`).join('');
             document.getElementById('major-section').style.display = majors.length ? 'block' : 'none'; document.getElementById('other-section').style.display = others.length ? 'block' : 'none';
