@@ -615,7 +615,7 @@
         <div style="margin-top:24px; padding:0 12px 4px; font-size:15px; font-weight:800; color:var(--accent-bright);">문의</div>
         <a class="menu-item" href="mailto:as01045686787@gmail.com" style="text-decoration:none;">✉️ as01045686787@gmail.com</a>
         <a class="menu-item" href="mailto:aladin9900@naver.com" style="text-decoration:none;">✉️ aladin9900@naver.com</a>
-        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1038<br>26-11-29-19시05분</div>
+        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1039<br>26-11-30-19시58분</div>
         <button onclick="toggleMenu()" style="margin-top:20px; width:100%; padding:18px; background:var(--surface-2); color:var(--text-color); border:1px solid var(--hairline-soft); border-radius:var(--radius-xl); font-size: 16px; font-weight: 700; cursor:pointer;">설정 닫기</button>
     </div>
     <div id="words-editor" class="greet-layer">
@@ -726,7 +726,7 @@
     <div id="translator-view">
         <div class="tr-body">
             <div class="tr-panel">
-                <div class="tr-lang-row" onclick="if (!event.target.closest('button') &amp;&amp; this.closest('.tr-panel').classList.contains('listener')) toggleVoiceInput(false)"><span class="tr-from">🇰🇷 Korean</span><button id="tr-paste-top" class="tr-from" style="margin-left:auto;" onclick="trPasteBtn()" aria-label="붙여넣기">📋 복사</button><button id="tr-kbd-top" class="tr-from" onclick="typeKo()" aria-label="직접 입력">⌨️ 키보드</button><button class="tr-from" onclick="closeTranslator(); openTour()" style="font-family:inherit;">🗺️ 관광</button></div>
+                <div class="tr-lang-row" onclick="if (!event.target.closest('button') &amp;&amp; this.closest('.tr-panel').classList.contains('listener')) toggleVoiceInput(false)"><span class="tr-from" id="tr-ko-label">🇰🇷 Korean</span><button id="tr-paste-top" class="tr-from" style="margin-left:auto;" onclick="trPasteBtn()" aria-label="붙여넣기">📋 복사</button><button id="tr-kbd-top" class="tr-from" onclick="typeKo()" aria-label="직접 입력">⌨️ 키보드</button><button class="tr-from" onclick="closeTranslator(); openTour()" style="font-family:inherit;">🗺️ 관광</button></div>
                 <div class="tr-box"><div class="tr-role"><div class="tr-icon"></div><div class="tr-say">말씀하세요</div></div>
                 <textarea id="tr-input" readonly placeholder="🎤 눌러서 말씀하세요" onpointerdown="trBoxDown(this)" onclick="trBoxTap(this)" onblur="this.readOnly=true"></textarea></div>
                 <div class="tr-actions">
@@ -1232,10 +1232,12 @@
         function showInstallFirstIfNeeded() { let skip = false; try { skip = localStorage.getItem('taxi_install_skip') === '1'; } catch (e) {} if (isStandalone() || isInstalledFlag() || skip) return; document.getElementById('inst-first').classList.add('on'); }
         function skipInstallFirst() { try { localStorage.setItem('taxi_install_skip', '1'); } catch (e) {} document.getElementById('inst-first').classList.remove('on'); }
         function closeInstSheet() { document.getElementById('inst-ov').classList.remove('on'); }
+        function paintTrTopLabel() { const el = document.getElementById('tr-ko-label'); if (!el) return; const n = getNative(); el.textContent = (n === 'ko' ? '' : countryLabel(n)) || '🇰🇷 Korean'; } // 위 칸: 모국어 나라 이름 (한국어면 그대로)
         function showIntroIfNeeded(force) { let seen = false; try { seen = localStorage.getItem('taxi_intro_seen') === '1'; } catch (e) {} if (seen) return; if (!force && !isStandalone()) return; document.getElementById('intro-ov').classList.add('on'); }
         function closeIntro() { try { localStorage.setItem('taxi_intro_seen', '1'); } catch (e) {} document.getElementById('intro-ov').classList.remove('on'); }
         document.addEventListener('DOMContentLoaded', () => {
             paintInstBtn();
+            paintTrTopLabel();
             renderLastCountry();
             let first = false; try { first = localStorage.getItem('taxi_native') === null; } catch (e) {}
             if (first) document.getElementById('first-ov').classList.add('on'); // 처음 실행: 모국어 고르기 먼저
