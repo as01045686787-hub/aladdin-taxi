@@ -615,7 +615,7 @@
         <div style="margin-top:24px; padding:0 12px 4px; font-size:15px; font-weight:800; color:var(--accent-bright);">문의</div>
         <a class="menu-item" href="mailto:as01045686787@gmail.com" style="text-decoration:none;">✉️ as01045686787@gmail.com</a>
         <a class="menu-item" href="mailto:aladin9900@naver.com" style="text-decoration:none;">✉️ aladin9900@naver.com</a>
-        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1041<br>26-11-30-20시27분</div>
+        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1042<br>26-12-01-17시25분</div>
         <button onclick="toggleMenu()" style="margin-top:20px; width:100%; padding:18px; background:var(--surface-2); color:var(--text-color); border:1px solid var(--hairline-soft); border-radius:var(--radius-xl); font-size: 16px; font-weight: 700; cursor:pointer;">설정 닫기</button>
     </div>
     <div id="words-editor" class="greet-layer">
@@ -1794,7 +1794,7 @@
             const p = a.play(); if (p && p.catch) p.catch(() => { if (cloudAudio === a) cloudAudio = null; onFail(); });
             return a;
         }
-        const SPEECH_RATE = 0.81; // 기존 0.85의 95%
+        const SPEECH_RATE = 0.89; // v1042: 0.81 → 약 10% 빠르게 (기존 0.81의 110%)
         const BASE_MS_PER_CHAR = { en: 60, ko: 90, zh: 190, ja: 130, other: 75 }; // 속도 1.0 기준 글자당 소요 시간(초기 추정값)
         let speechCal = {};
         try { speechCal = JSON.parse(localStorage.getItem('taxi_v10_speechcal')) || {}; } catch (e) { speechCal = {}; }
