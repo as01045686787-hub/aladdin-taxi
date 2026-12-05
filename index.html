@@ -615,7 +615,7 @@
         <div style="margin-top:24px; padding:0 12px 4px; font-size:15px; font-weight:800; color:var(--accent-bright);">문의</div>
         <a class="menu-item" href="mailto:as01045686787@gmail.com" style="text-decoration:none;">✉️ as01045686787@gmail.com</a>
         <a class="menu-item" href="mailto:aladin9900@naver.com" style="text-decoration:none;">✉️ aladin9900@naver.com</a>
-        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1042<br>26-12-01-17시25분</div>
+        <div style="margin-top:30px; font-size:14px; color:var(--text-dim); text-align:center; line-height:1.6;">v1043<br>26-12-05-18시16분</div>
         <button onclick="toggleMenu()" style="margin-top:20px; width:100%; padding:18px; background:var(--surface-2); color:var(--text-color); border:1px solid var(--hairline-soft); border-radius:var(--radius-xl); font-size: 16px; font-weight: 700; cursor:pointer;">설정 닫기</button>
     </div>
     <div id="words-editor" class="greet-layer">
@@ -1622,7 +1622,7 @@
                 if (token !== voiceToken) return;
                 const r = new SR();
                 r.lang = trReverse ? getLangCode(document.getElementById('tr-lang').value) : 'ko-KR'; // 입력 언어에 맞춰 인식
-                r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+                r.interimResults = true; r.continuous = true; r.maxAlternatives = 1; // v1043: 말이 잠깐 멈춰도 계속 듣기
                 const base = input.value.trim(), startedAt = Date.now();
                 let started = false, fatal = false, heard = false;
                 r.onstart = () => { started = true; if (recog === r) { setMic(true); showVoiceStatus('', false); } };
@@ -1631,7 +1631,7 @@
                 r.onend = () => {
                     if (recog !== r) return;
                     quickEnds = (!heard && Date.now() - startedAt < 400) ? quickEnds + 1 : 0; // 켜자마자 꺼지는 일이 반복되면 무한 반복하지 않고 멈춤
-                    if (!fatal && token === voiceToken && !document.hidden && quickEnds < 5) { setTimeout(() => { if (recog === r && token === voiceToken) listen(false); }, 120); return; }
+                    if (!fatal && token === voiceToken && !document.hidden && quickEnds < 5) { setTimeout(() => { if (recog === r && token === voiceToken) listen(false); }, 0); return; } // v1043: 기다리지 않고 바로 다시 듣기
                     recog = null; setMic(false);
                 };
                 recog = r;
