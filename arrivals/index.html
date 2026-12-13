@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 알라딘 택시 도착 정보 | v1.28 · 26-12-13-13시31분 · 공항열차도착정보 | 01-공항선택2열: 인천·김포 아래 국제선·국내선 가로 2칸, 누르면 바로 도착 목록 | 이전 v1.27 · 26-11-12-21시 30분 · 지역 선택 화면 한 페이지(2열), 서울역 열차: 부산 + 광주·전라 구간 | 이전 v1.26 · 26-11-12-21시 20분 · 서울역 열차 광주·전라 구간 추가 -->
+<!-- 알라딘 택시 도착 정보 | v1.32 · 26-12-13-21시20분 · 공항열차도착정보 | 광주공항 국내선만 | 이전 v1.31 · 26-12-13-21시18분 · 공항열차도착정보 | 공항 이름을 크게(금색), 국제선·국내선은 작게 | 이전 v1.30 · 26-12-13-21시15분 · 공항열차도착정보 | 공항 선택 칸을 앱 기본 디자인(어두운 칸·금색 버튼)으로 | 이전 v1.29 · 26-12-13-21시12분 · 공항열차도착정보 | 02-전국공항2열: 모든 공항 이름 아래 국제선·국내선 버튼(국내선만 있는 공항은 국내선 1개) | 이전 v1.28 · 26-12-13-13시31분 · 01-공항선택2열: 인천·김포 아래 국제선·국내선 가로 2칸, 누르면 바로 도착 목록 | 이전 v1.27 · 26-11-12-21시 30분 · 지역 선택 화면 한 페이지(2열), 서울역 열차: 부산 + 광주·전라 구간 | 이전 v1.26 · 26-11-12-21시 20분 · 서울역 열차 광주·전라 구간 추가 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -92,12 +92,14 @@
   #regions-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: calc(100vh - 290px); height: calc(100dvh - 290px); min-height: 320px; }
   #regions-list .card { margin: 0; min-height: 0; height: 100%; font-size: 26px; border-radius: 16px; }
 
-  /* v1.28: 인천·김포 — 공항 이름 아래 국제선·국내선 가로 2칸 (흰 바탕·검은 글씨) */
-  .ap2 { background: #fff; color: #000; border: 2px solid #000; border-radius: 18px; padding: 12px; margin: 0 0 14px; }
-  .ap2-name { color: #000; font-size: 34px; font-weight: 900; text-align: center; white-space: nowrap; overflow: hidden; margin: 4px 0 12px; }
+  /* v1.31: 공항 이름이 주인공(크게·금색), 국제선·국내선은 그 아래 작은 버튼 */
+  .ap2 { background: var(--major-grad); border: 1px solid var(--hairline-soft); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 14px 14px; margin: 0 0 14px; }
+  .ap2-name { font-family: 'Noto Serif KR', "Noto Serif CJK KR", serif; font-size: 42px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; margin: 0 0 14px; line-height: 1.15;
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent) 55%, var(--accent-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .ap2-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .ap2-btn { display: flex; align-items: center; justify-content: center; height: 88px; padding: 0 6px; background: #fff; color: #000; border: 2px solid #000; border-radius: 14px; font-family: inherit; font-size: 32px; font-weight: 900; white-space: nowrap; overflow: hidden; cursor: pointer; }
-  .ap2-btn:active { background: #e6e6e6; }
+  .ap2-row.one { grid-template-columns: 1fr; }
+  .ap2-btn { display: flex; align-items: center; justify-content: center; height: 58px; padding: 0 6px; background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--hairline); border-radius: 12px; font-family: inherit; font-size: 24px; font-weight: 700; white-space: nowrap; overflow: hidden; cursor: pointer; }
+  .ap2-btn:active { background: var(--accent); color: #1a1305; border-color: var(--accent); }
 
   .place {
     font-family: 'Noto Serif KR', "Noto Serif CJK KR", serif; font-weight: 700;
@@ -204,12 +206,12 @@
   <div class="refresh-wrap"><button class="refresh" data-act="refresh">새로고침</button></div>
 </section>
 
-<footer>도착 정보 v1.28<br>26-12-13-13시31분 · 공항열차도착정보</footer>
+<footer>도착 정보 v1.32<br>26-12-13-21시20분 · 공항열차도착정보</footer>
 
 <script>
 /* ===== 지역 묶음 ===== */
 // 국제선이 없는 공항 (국내선만 보임, 국제선 버튼 생략)
-const DOMESTIC_ONLY = ["HIN", "USN", "KUV", "RSU", "WJU", "KPO"];
+const DOMESTIC_ONLY = ["HIN", "USN", "KUV", "RSU", "WJU", "KPO", "KWJ"];   // v1.32: 광주공항(KWJ) 추가 — 국제선 없음
 
 const AIRPORT_REGIONS = {
   "서울·인천·김포": [
@@ -311,10 +313,11 @@ function show(st) {
     document.getElementById("places-label").textContent = KIND[st.kind].label + " 선택";
     const items = KIND[st.kind].regions[st.region];
     document.getElementById("places-list").innerHTML = items.map(it => {
-      // v1.28: 인천·김포는 공항 이름 아래 국제선·국내선 버튼 (누르면 기존 scope 연결로 바로 도착 목록)
-      if (st.kind === "airport" && (it.code === "ICN" || it.code === "GMP")) {
-        return `<div class="ap2"><div class="ap2-name">${esc(it.name)}</div><div class="ap2-row">` +
-          ["국제선", "국내선"].map(sc => `<button class="ap2-btn" data-act="scope" data-name="${esc(it.name)}" data-code="${it.code}" data-scope="${sc}">${sc}</button>`).join("") +
+      // v1.29: 모든 공항 — 이름 아래 국제선·국내선 버튼 (국내선만 있는 공항은 국내선 1개). 누르면 기존 scope 연결로 바로 도착 목록
+      if (st.kind === "airport") {
+        const dom = DOMESTIC_ONLY.includes(it.code);
+        return `<div class="ap2"><div class="ap2-name">${esc(it.name)}</div><div class="ap2-row${dom ? " one" : ""}">` +
+          (dom ? ["국내선"] : ["국제선", "국내선"]).map(sc => `<button class="ap2-btn" data-act="scope" data-name="${esc(it.name)}" data-code="${it.code}" data-scope="${sc}">${sc}</button>`).join("") +
           `</div></div>`;
       }
       const name = st.kind === "airport" ? it.name : it;
@@ -512,6 +515,6 @@ history.replaceState(rootState, "");
 show(rootState);
 </script>
 
-<!-- 방: 공항열차도착정보 · v1.28 · 26-12-13-13시31분 -->
+<!-- 방: 공항열차도착정보 · v1.32 · 26-12-13-21시20분 -->
 </body>
 </html>
